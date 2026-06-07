@@ -1,0 +1,42 @@
+<testsuites id="" name="" tests="1" failures="0" skipped="0" errors="1" time="6.047149000000209">
+<testsuite name="e2e\addUserCredntiales.test.ts" timestamp="2026-06-03T02:09:07.480Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.204" errors="1">
+<testcase name="US -GX01-001: Admin|  Agregar credenciales de usuario al empleado | QA Automatio 24/05/26 › TC - GX01-001: Should add user credentials for employee" classname="e2e\addUserCredntiales.test.ts" time="3.204">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|..\test-results\e2e-addUserCredntiales-US--04c64-er-credentials-for-employee-chromium\error-context.md]]
+
+[[ATTACHMENT|..\test-results\e2e-addUserCredntiales-US--04c64-er-credentials-for-employee-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="locator.fill: Target page, context or browser has been closed" type="Error">
+<![CDATA[  [chromium] › e2e\addUserCredntiales.test.ts:9:6 › US -GX01-001: Admin|  Agregar credenciales de usuario al empleado | QA Automatio 24/05/26 › TC - GX01-001: Should add user credentials for employee 
+
+    Error: locator.fill: Target page, context or browser has been closed
+
+       at pages\LoginPage.ts:17
+
+      15 |
+      16 | 	async login(username?: string, password?: string) {
+    > 17 | 		username && await this.usernameInput.fill(username);
+         | 		                                     ^
+      18 | 		password && await this.passwordInput.fill(password);
+      19 | 		await this.submitButton.click();
+      20 | 		await this.page.waitForLoadState('domcontentloaded');
+        at LoginPage.login (C:\Users\leite\OneDrive\Escritorio\Upex QA Automation\🧪Practica - US GX01 001 OrangeHRM  Admin   Agregar credenciales de usuario\tests\pages\LoginPage.ts:17:40)
+        at LoginPage.loginSucces (C:\Users\leite\OneDrive\Escritorio\Upex QA Automation\🧪Practica - US GX01 001 OrangeHRM  Admin   Agregar credenciales de usuario\tests\pages\LoginPage.ts:30:14)
+        at C:\Users\leite\OneDrive\Escritorio\Upex QA Automation\🧪Practica - US GX01 001 OrangeHRM  Admin   Agregar credenciales de usuario\tests\e2e\addUserCredntiales.test.ts:5:3
+
+    Error Context: ..\test-results\e2e-addUserCredntiales-US--04c64-er-credentials-for-employee-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\test-results\e2e-addUserCredntiales-US--04c64-er-credentials-for-employee-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\test-results\e2e-addUserCredntiales-US--04c64-er-credentials-for-employee-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

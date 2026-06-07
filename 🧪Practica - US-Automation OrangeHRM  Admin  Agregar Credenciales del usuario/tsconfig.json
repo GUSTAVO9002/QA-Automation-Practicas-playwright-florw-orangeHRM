@@ -1,0 +1,33 @@
+{
+	"compilerOptions": {
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"isolatedModules": true,
+		"lib": ["ESNext", "dom"],
+		"module": "ESNext",
+		"moduleResolution": "node",
+		"ignoreDeprecations": "6.0",
+		"noEmit": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"strictPropertyInitialization": true,
+		"target": "ESNext",
+		"verbatimModuleSyntax": true,
+		"baseUrl": ".",
+		"paths": {
+			"@pages/*": ["./tests/pages/*"],
+			"@helper/*": ["./tests/helper/*"],
+			"@data/*": ["./tests/data/*"],
+			"@type/*": ["./tests/type/*"],
+			"@api/*": ["./tests/api/*"],
+			"@TestBase": ["./tests/TestBase.ts"],
+			"@playwrightConfig": ["./playwright.config.ts"]
+		}
+	},
+	"exclude": ["node_modules"],
+	"types": ["node", "@playwright/test"],
+	"include": ["tests/**/*", "tests/global.d.ts"]
+}

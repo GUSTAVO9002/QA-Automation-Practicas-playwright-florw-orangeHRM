@@ -1,0 +1,112 @@
+import { expect, type Expect, type Page, type Locator } from '@playwright/test';
+import * as dotenv from 'dotenv';
+dotenv.config();
+
+const USERNAME = process.env.ORANGE_USERNAME;
+const PASSWORD = process.env.ORANGE_PASSWORD;
+
+export class SuperPage {
+	page: Page;
+	popup: (text?: string) => Locator;
+	username: string | undefined; 
+	password: string | undefined;
+	expect: Expect;
+	autoinputDropdown: (contextElement: Locator) => Locator;
+	input: (contextElement: Locator) => Locator;
+	dropdown: () => Locator;	
+	optionDropdown: (contextElement: Locator) => Locator;
+	dropdownOptions: (dropdown: Locator) => Locator;
+
+
+	
+	constructor(page: Page) {
+		this.page = page;
+		this.expect = expect;
+		this.username = USERNAME;
+		this.password = PASSWORD;
+
+		//*--- UI Locators Utilities:
+		this.popup = (text?: string) => this.page.getByRole('dialog', { name: text });
+	    this.optionDropdown = (contextElement: Locator) => contextElement.locator('.oxd-select-text-input');
+		this.autoinputDropdown = (contextElement: Locator) => contextElement.locator('.oxd-autocomplete-text-input, input.oxd-input, input');
+		this.dropdown = () => this.page.locator('[role="listbox"]');
+		this.dropdownOptions = (dropdown: Locator) => dropdown.getByRole('option').filter({ hasNotText: '--Select --' });
+		this.input = (contextElement: Locator) => contextElement.locator('input.oxd-input, input');
+	} 
+
+	getCredentials() {
+		const username = this.username;
+		const password = this.password;
+		if (!this.username || !this.password) {
+			throw new Error('Missing CREDENTILAS in ENV VARS');
+			}
+			return { username, password };
+	}
+
+	async gotHome() {
+		await this.page.goto('/');
+	}
+
+    async getPopup(name?: string) {
+		const popup = this.popup(name);
+		await expect(popup).toBeVisible();
+		return popup;
+	}
+
+	async fillInput(contextElement: Locator, value: string) {
+		const input = this.input(contextElement).first();
+		await this.expect(input).toBeVisible();
+		await input.scrollIntoViewIfNeeded();
+		await input.click();
+		await input.fill(value);
+	}
+
+	async getDropdown() {
+		return this.dropdown().first();
+	}
+
+	async selectDropdownOption(contextElement: Locator, option: string) {
+		const activator = this.optionDropdown(contextElement).first();
+		await this.expect(activator).toBeVisible();
+		await activator.click(); // open dropdown
+		const dropdown = await this.getDropdown();
+		await this.expect(dropdown).toBeVisible();
+		let optionItem = dropdown.getByRole('option', { name: option }).first();
+		if (await optionItem.count() === 0) {
+			optionItem = dropdown.getByText(option, { exact: true }).first();
+		}
+		if (await optionItem.count() === 0) {
+			optionItem = this.page.getByText(option, { exact: true }).first();
+		}
+		await this.expect(optionItem).toBeVisible();
+		await optionItem.click(); //select option and close dropdown
+		await this.expect(dropdown).not.toBeVisible();
+	}
+
+	async selectDropdownInput(contextElement: Locator, searchingText: string) {
+		let input = this.autoinputDropdown(contextElement).first();
+		if (await input.count() === 0) {
+			input = contextElement.getByRole('textbox').first();
+		}
+		if (await input.count() === 0) {
+			input = contextElement.locator('input').first();
+		}
+		if (await input.count() === 0) {
+			input = contextElement.locator('input[placeholder*="Type"], input[placeholder*="type"], input[placeholder*="Search"]').first();
+		}
+		await this.expect(input).toBeVisible();
+		await input.scrollIntoViewIfNeeded();
+		await input.click();
+		try {
+			await input.fill(searchingText); // trigger dropdown
+		} catch {
+			await input.type(searchingText, { delay: 50 });
+		}
+		const dropdown = await this.getDropdown();
+		await this.expect(dropdown).toBeVisible();
+		const optionItem = dropdown.getByRole('option').filter({ hasText: searchingText }).first();;
+		await optionItem.click(); // select option and close dropdown
+		await this.expect(dropdown).not.toBeVisible();
+	}
+}
+
